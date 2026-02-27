@@ -17,29 +17,28 @@
 
     body {
       font-family: "Open Sans", sans-serif;
-      background: var(--cm-brand-purple-300);
-      min-height: 100vh;
+      height: 100vh;
+      overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 36px 40px;
+      margin: 0;
+      padding: 0;
     }
 
     /* ── Container ── */
     .page {
       display: flex;
       width: 100%;
-      max-width: 1024px;
+      height: 100vh;
       background: var(--grey-white);
-      border-radius: var(--border-radius-rounded);
-      border: 1px solid var(--grey-grey-300);
-      overflow: hidden;
     }
 
     /* ── Left panel ── */
     .left-panel {
       flex: 1 0 0;
-      position: relative;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: 64px;
@@ -127,6 +126,8 @@
     /* ── Right panel ── */
     .right-panel {
       flex: 1 0 0;
+      height: 100vh;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 32px;
@@ -501,55 +502,56 @@
         </div>
       </div>
 
-      <!-- Phone -->
-      <div class="field" style="padding-bottom: 32px;">
-        <div class="field-label">
-          <span class="label-main">Phone number</span>
-        </div>
-        <div class="input-wrapper" id="wrap-phone">
-          <div class="input-border"></div>
-          <div class="phone-inner">
-            <div class="phone-flag">
-              <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
-                <rect width="24" height="16" fill="white"/>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H24V16H0V0Z" fill="#012169"/>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0L24 16M24 0L0 16" stroke="white" stroke-width="2.667"/>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.778"/>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0V16M0 8H24" stroke="white" stroke-width="4"/>
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.667"/>
-              </svg>
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                <path d="M2.5 3.75L5 6.25L7.5 3.75" stroke="#A5A8BB" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="phone-prefix">+44</span>
-            <input type="tel" id="phone" name="phone" autocomplete="tel">
+      <!-- Phone + Country -->
+      <div class="field-row">
+        <div class="field" style="padding-bottom: 32px;">
+          <div class="field-label">
+            <span class="label-main">Phone number</span>
           </div>
+          <div class="input-wrapper" id="wrap-phone">
+            <div class="input-border"></div>
+            <div class="phone-inner">
+              <div class="phone-flag">
+                <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+                  <rect width="24" height="16" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H24V16H0V0Z" fill="#012169"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0L24 16M24 0L0 16" stroke="white" stroke-width="2.667"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.778"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0V16M0 8H24" stroke="white" stroke-width="4"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.667"/>
+                </svg>
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M2.5 3.75L5 6.25L7.5 3.75" stroke="#A5A8BB" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="phone-prefix">+44</span>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+          </div>
+          <span class="field-error" id="phone-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please enter a valid phone number.</span>
         </div>
-        <span class="field-error" id="phone-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please enter a valid phone number.</span>
-      </div>
 
-      <!-- Country -->
-      <div class="field">
-        <div class="field-label">
-          <span class="label-main">Country</span>
-        </div>
-        <div class="input-wrapper" id="wrap-country">
-          <div class="input-border"></div>
-          <select id="country" name="country">
-            <option value="GB" selected>United Kingdom</option>
-            <option value="US">United States</option>
-            <option value="AU">Australia</option>
-            <option value="CA">Canada</option>
-            <option value="IE">Ireland</option>
-            <option value="NZ">New Zealand</option>
-            <option value="other">Other</option>
-          </select>
-          <span class="select-arrow">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M4 6L8 10L12 6" stroke="#0D0D12" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
+        <div class="field">
+          <div class="field-label">
+            <span class="label-main">Country</span>
+          </div>
+          <div class="input-wrapper" id="wrap-country">
+            <div class="input-border"></div>
+            <select id="country" name="country">
+              <option value="GB" selected>United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="AU">Australia</option>
+              <option value="CA">Canada</option>
+              <option value="IE">Ireland</option>
+              <option value="NZ">New Zealand</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="select-arrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#0D0D12" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
         </div>
       </div>
 
