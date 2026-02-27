@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open your free account — Class Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      background: var(--cm-brand-purple-300);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 40px;
+    }
+
+    /* ── Container ── */
+    .page {
+      display: flex;
+      width: 100%;
+      max-width: 1024px;
+      background: var(--grey-white);
+      border-radius: var(--border-radius-rounded);
+      border: 1px solid var(--grey-grey-300);
+      overflow: hidden;
+    }
+
+    /* ── Left panel ── */
+    .left-panel {
+      flex: 1 0 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      padding: 40px;
+    }
+
+    .left-panel-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .left-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .left-panel h1 {
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--grey-white);
+      line-height: 1.4;
+    }
+
+    /* ── Testimonial ── */
+    .testimonial {
+      position: relative;
+      z-index: 1;
+      background: rgba(115, 75, 210, 0.25);
+      border-radius: var(--border-radius-rounded-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .testimonial-quote {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--grey-white);
+      line-height: 1.4;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--border-radius-rounded-sm);
+      background: var(--cm-brand-purple-600);
+      border: 0.8px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--grey-white);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--grey-white);
+      line-height: 1.4;
+    }
+
+    .testimonial-role {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--grey-white);
+      line-height: 1.4;
+    }
+
+    /* ── Right panel ── */
+    .right-panel {
+      flex: 1 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding: 40px;
+    }
+
+    /* ── Form heading ── */
+    .form-heading {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--grey-grey-900);
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* ── Form ── */
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 24px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .field-row .field {
+      flex: 1 0 0;
+      min-width: 0;
+    }
+
+    .field-label {
+      display: flex;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .field-label .label-main {
+      color: var(--grey-grey-900);
+    }
+
+    .field-label .label-req {
+      color: var(--grey-grey-500);
+    }
+
+    /* Input wrapper */
+    .input-wrapper {
+      position: relative;
+      height: 40px;
+      border-radius: var(--border-radius-rounded);
+    }
+
+    .input-border {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--grey-grey-300);
+      border-radius: inherit;
+      pointer-events: none;
+      transition: border-color 0.15s;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select {
+      position: absolute;
+      inset: 0;
+      padding: 8px 12px;
+      background: transparent;
+      font-family: "Open Sans", sans-serif;
+      font-size: 16px;
+      color: var(--grey-grey-900);
+      outline: none;
+      border: none;
+      border-radius: inherit;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    /* Focus */
+    .input-wrapper:focus-within .input-border {
+      border-color: var(--grey-grey-900);
+    }
+
+    /* Error state */
+    .input-wrapper.error .input-border {
+      border-color: var(--state-red-red-600);
+    }
+
+    .input-wrapper.error {
+      background: var(--state-red-red-100);
+    }
+
+    .input-wrapper.error input,
+    .input-wrapper.error select {
+      background: transparent;
+    }
+
+    /* Password wrapper */
+    .password-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+    }
+
+    .password-inner input {
+      position: static;
+      flex: 1;
+      padding: 0;
+      height: auto;
+      inset: auto;
+    }
+
+    .password-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--grey-grey-500);
+      display: flex;
+      align-items: center;
+      padding: 0;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .password-hint {
+      font-size: 12px;
+      color: var(--grey-grey-600);
+      line-height: 1.4;
+    }
+
+    /* Phone wrapper */
+    .phone-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 8px 12px 8px 8px;
+      gap: 4px;
+    }
+
+    .phone-flag {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .phone-prefix {
+      font-size: 16px;
+      color: var(--grey-grey-900);
+      flex-shrink: 0;
+      margin-right: 4px;
+    }
+
+    .phone-inner input {
+      position: static;
+      flex: 1;
+      padding: 0;
+      height: auto;
+      inset: auto;
+    }
+
+    /* Select-style fields (country, industry, students) */
+    .select-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      pointer-events: none;
+    }
+
+    .select-inner span {
+      font-size: 16px;
+      color: var(--grey-grey-900);
+    }
+
+    .input-wrapper select {
+      cursor: pointer;
+      padding-right: 36px;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* Field error message */
+    .field-error {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--state-red-red-600);
+    }
+
+    .field-error.visible {
+      display: flex;
+    }
+
+    .field-error img {
+      flex-shrink: 0;
+    }
+
+    /* Register button */
+    .btn-register {
+      width: 100%;
+      background: var(--cm-brand-purple-900);
+      color: var(--grey-white);
+      border: none;
+      border-radius: var(--border-radius-rounded);
+      font-family: "Open Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-register:hover {
+      background: var(--cm-brand-purple-800);
+    }
+
+    /* Terms */
+    .terms {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--grey-grey-600);
+      line-height: 1.4;
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .terms a {
+      color: var(--grey-grey-600);
+      text-decoration: underline;
+    }
+
+    /* Login link */
+    .login-link {
+      text-align: center;
+      font-size: 14px;
+      color: var(--grey-grey-600);
+      padding-top: 8px;
+    }
+
+    .login-link a {
+      color: var(--grey-grey-900);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Left panel -->
+  <div class="left-panel">
+    <img class="left-panel-bg" src="signup-bg.png" alt="">
+
+    <div class="left-top">
+      <img src="class-manager-logo.svg" alt="Class Manager" width="180">
+      <h1>Create your free company account</h1>
+    </div>
+
+    <div class="testimonial">
+      <p class="testimonial-quote">"We changed over to Class Manager this year and I can't believe I didn't do it sooner. It's been fantastic!"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">NM</div>
+        <div>
+          <p class="testimonial-name">Nicole Manning</p>
+          <p class="testimonial-role">Studio Owner</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="right-panel">
+
+    <h2 class="form-heading">Not a company? Contact your activity provider!</h2>
+
+    <form id="registerForm" novalidate class="form-fields">
+
+      <!-- Company name -->
+      <div class="field">
+        <div class="field-label">
+          <span class="label-main">Company name</span>
+          <span class="label-req">(required)</span>
+        </div>
+        <div class="input-wrapper" id="wrap-company">
+          <div class="input-border"></div>
+          <input type="text" id="company" name="company" autocomplete="organization">
+        </div>
+        <span class="field-error" id="company-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please enter your company name.</span>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <div class="field-label">
+          <span class="label-main">Email address</span>
+          <span class="label-req">(required)</span>
+        </div>
+        <div class="input-wrapper" id="wrap-email">
+          <div class="input-border"></div>
+          <input type="email" id="email" name="email" autocomplete="email">
+        </div>
+        <span class="field-error" id="email-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please enter a valid email address.</span>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <div class="field-label">
+          <span class="label-main">Password</span>
+          <span class="label-req">(required)</span>
+        </div>
+        <div class="input-wrapper" id="wrap-password">
+          <div class="input-border"></div>
+          <div class="password-inner">
+            <input type="password" id="password" name="password" placeholder="Minimum 10 characters" autocomplete="new-password">
+            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M10 4C6.5 4 3.5 6.5 2 10C3.5 13.5 6.5 16 10 16C13.5 16 16.5 13.5 18 10C16.5 6.5 13.5 4 10 4ZM10 14C7.8 14 6 12.2 6 10C6 7.8 7.8 6 10 6C12.2 6 14 7.8 14 10C14 12.2 12.2 14 10 14ZM10 8C8.9 8 8 8.9 8 10C8 11.1 8.9 12 10 12C11.1 12 12 11.1 12 10C12 8.9 11.1 8 10 8Z" fill="#A5A8BB"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="password-hint">Your password must be at least 10 characters long.</p>
+        <span class="field-error" id="password-error"><img src="alert-circle.svg" width="14" height="14" alt="">Password must be at least 10 characters long.</span>
+      </div>
+
+      <!-- First & Last name -->
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">
+            <span class="label-main">First name</span>
+            <span class="label-req">(required)</span>
+          </div>
+          <div class="input-wrapper" id="wrap-firstName">
+            <div class="input-border"></div>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name">
+          </div>
+          <span class="field-error" id="firstName-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please enter your first name.</span>
+        </div>
+        <div class="field">
+          <div class="field-label">
+            <span class="label-main">Last name</span>
+            <span class="label-req">(required)</span>
+          </div>
+          <div class="input-wrapper" id="wrap-lastName">
+            <div class="input-border"></div>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name">
+          </div>
+          <span class="field-error" id="lastName-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please enter your last name.</span>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="field" style="padding-bottom: 32px;">
+        <div class="field-label">
+          <span class="label-main">Phone number</span>
+        </div>
+        <div class="input-wrapper" id="wrap-phone">
+          <div class="input-border"></div>
+          <div class="phone-inner">
+            <div class="phone-flag">
+              <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+                <rect width="24" height="16" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H24V16H0V0Z" fill="#012169"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0L24 16M24 0L0 16" stroke="white" stroke-width="2.667"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.778"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0V16M0 8H24" stroke="white" stroke-width="4"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.667"/>
+              </svg>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2.5 3.75L5 6.25L7.5 3.75" stroke="#A5A8BB" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="phone-prefix">+44</span>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+        </div>
+        <span class="field-error" id="phone-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please enter a valid phone number.</span>
+      </div>
+
+      <!-- Country -->
+      <div class="field">
+        <div class="field-label">
+          <span class="label-main">Country</span>
+        </div>
+        <div class="input-wrapper" id="wrap-country">
+          <div class="input-border"></div>
+          <select id="country" name="country">
+            <option value="GB" selected>United Kingdom</option>
+            <option value="US">United States</option>
+            <option value="AU">Australia</option>
+            <option value="CA">Canada</option>
+            <option value="IE">Ireland</option>
+            <option value="NZ">New Zealand</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="select-arrow">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="#0D0D12" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Industry -->
+      <div class="field">
+        <div class="field-label">
+          <span class="label-main">Industry</span>
+          <span class="label-req">(required)</span>
+        </div>
+        <div class="input-wrapper" id="wrap-industry">
+          <div class="input-border"></div>
+          <select id="industry" name="industry">
+            <option value="Dance" selected>Dance</option>
+            <option value="Cheer">Cheer</option>
+            <option value="Performing Arts">Performing Arts</option>
+            <option value="Gymnastics">Gymnastics</option>
+            <option value="Martial Arts">Martial Arts</option>
+            <option value="Swimming">Swimming</option>
+            <option value="Tennis">Tennis</option>
+            <option value="Trampolining">Trampolining</option>
+          </select>
+          <span class="select-arrow">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="#0D0D12" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <span class="field-error" id="industry-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please select your industry.</span>
+      </div>
+
+      <!-- Student count -->
+      <div class="field">
+        <div class="field-label">
+          <span class="label-main">How many students do you have?</span>
+          <span class="label-req">(required)</span>
+        </div>
+        <div class="input-wrapper" id="wrap-students">
+          <div class="input-border"></div>
+          <select id="students" name="students">
+            <option value="1-50" selected>1 to 50</option>
+            <option value="51-100">51 to 100</option>
+            <option value="101-250">101 to 250</option>
+            <option value="251-500">251 to 500</option>
+            <option value="500+">More than 500</option>
+          </select>
+          <span class="select-arrow">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="#0D0D12" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <span class="field-error" id="students-error"><img src="alert-circle.svg" width="14" height="14" alt="">Please select the number of students.</span>
+      </div>
+
+      <!-- Register button -->
+      <button type="submit" class="btn-register">Register</button>
+
+      <!-- Terms -->
+      <p class="terms">By clicking register you have read and agree with Class Manager's <a href="#">Terms &amp; conditions</a>.</p>
+
+    </form>
+
+    <p class="login-link">Already have an account? <a href="#">Log in</a></p>
+
+  </div>
+</div>
+
+<script>
+  // Password show/hide
+  document.getElementById('passwordToggle').addEventListener('click', function () {
+    const input = document.getElementById('password');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+
+  // Helpers
+  function showError(wrapperId, errorId) {
+    const wrapper = document.getElementById(wrapperId);
+    if (wrapper) wrapper.classList.add('error');
+    const error = document.getElementById(errorId);
+    if (error) error.classList.add('visible');
+  }
+
+  function clearError(wrapperId, errorId) {
+    const wrapper = document.getElementById(wrapperId);
+    if (wrapper) wrapper.classList.remove('error');
+    const error = document.getElementById(errorId);
+    if (error) error.classList.remove('visible');
+  }
+
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isValidPhone(v) { return /^[\d\s\-\(\)]{6,}$/.test(v.trim()); }
+
+  // Blur: email
+  document.getElementById('email').addEventListener('blur', function () {
+    if (this.value && !isValidEmail(this.value)) showError('wrap-email', 'email-error');
+    else clearError('wrap-email', 'email-error');
+  });
+  // Input: email — clear error once valid
+  document.getElementById('email').addEventListener('input', function () {
+    if (isValidEmail(this.value)) clearError('wrap-email', 'email-error');
+  });
+
+  // Blur: password
+  document.getElementById('password').addEventListener('blur', function () {
+    if (this.value && this.value.length < 10) showError('wrap-password', 'password-error');
+    else clearError('wrap-password', 'password-error');
+  });
+  // Input: password — clear error once valid
+  document.getElementById('password').addEventListener('input', function () {
+    if (this.value.length >= 10) clearError('wrap-password', 'password-error');
+  });
+
+  // Blur: phone
+  document.getElementById('phone').addEventListener('blur', function () {
+    if (this.value && !isValidPhone(this.value)) showError('wrap-phone', 'phone-error');
+    else clearError('wrap-phone', 'phone-error');
+  });
+  // Input: phone — clear error once valid
+  document.getElementById('phone').addEventListener('input', function () {
+    if (isValidPhone(this.value)) clearError('wrap-phone', 'phone-error');
+  });
+
+  // Input: simple required fields — clear error as soon as something is typed
+  ['company', 'firstName', 'lastName'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      if (this.value.trim()) clearError('wrap-' + id, id + '-error');
+    });
+  });
+
+  // Change: dropdowns — clear error as soon as a value is selected
+  ['industry', 'students'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', function () {
+      if (this.value) clearError('wrap-' + id, id + '-error');
+    });
+  });
+
+  // Submit
+  document.getElementById('registerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { input: 'company',   wrapper: 'wrap-company',   error: 'company-error' },
+      { input: 'email',     wrapper: 'wrap-email',     error: 'email-error' },
+      { input: 'password',  wrapper: 'wrap-password',  error: 'password-error' },
+      { input: 'firstName', wrapper: 'wrap-firstName', error: 'firstName-error' },
+      { input: 'lastName',  wrapper: 'wrap-lastName',  error: 'lastName-error' },
+      { input: 'industry',  wrapper: 'wrap-industry',  error: 'industry-error' },
+      { input: 'students',  wrapper: 'wrap-students',  error: 'students-error' },
+    ];
+
+    fields.forEach(({ input, wrapper, error }) => {
+      const el = document.getElementById(input);
+      if (!el.value.trim()) { showError(wrapper, error); valid = false; }
+      else clearError(wrapper, error);
+    });
+
+    // Format checks
+    const email = document.getElementById('email');
+    if (email.value && !isValidEmail(email.value)) { showError('wrap-email', 'email-error'); valid = false; }
+
+    const pass = document.getElementById('password');
+    if (pass.value && pass.value.length < 10) { showError('wrap-password', 'password-error'); valid = false; }
+
+    const phone = document.getElementById('phone');
+    if (phone.value && !isValidPhone(phone.value)) { showError('wrap-phone', 'phone-error'); valid = false; }
+
+    if (valid) console.log('Form submitted');
+  });
+</script>
+
+</body>
+</html>
