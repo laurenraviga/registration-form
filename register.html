@@ -40,6 +40,16 @@
       height: 100vh;
       overflow: hidden;
       display: flex;
+      align-items: flex-start;
+    }
+
+    .left-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      margin-left: auto;
+      display: flex;
       flex-direction: column;
       gap: 64px;
       padding: 40px;
@@ -128,6 +138,14 @@
       flex: 1 0 0;
       height: 100vh;
       overflow-y: auto;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .right-inner {
+      width: 100%;
+      max-width: 560px;
+      margin-right: auto;
       display: flex;
       flex-direction: column;
       gap: 32px;
@@ -405,6 +423,7 @@
   <div class="left-panel">
     <img class="left-panel-bg" src="signup-bg.png" alt="">
 
+    <div class="left-inner">
     <div class="left-top">
       <img src="class-manager-logo.svg" alt="Class Manager" width="180">
       <h1>Create your free company account</h1>
@@ -420,10 +439,12 @@
         </div>
       </div>
     </div>
+    </div>
   </div>
 
   <!-- Right panel -->
   <div class="right-panel">
+    <div class="right-inner">
 
     <h2 class="form-heading">Not a company? Contact your activity provider!</h2>
 
@@ -616,6 +637,7 @@
 
     <p class="login-link">Already have an account? <a href="#">Log in</a></p>
 
+    </div>
   </div>
 </div>
 
