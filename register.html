@@ -413,6 +413,96 @@
       font-weight: 600;
       text-decoration: underline;
     }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        flex-direction: column;
+      }
+
+      .page {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      /* Left panel becomes a compact top banner — scrolls with page */
+      .left-panel {
+        position: static;
+        top: auto;
+        height: auto;
+        min-height: 0;
+        width: 100%;
+        flex: none;
+        overflow: visible;
+      }
+
+      .left-inner {
+        max-width: 100%;
+        margin-left: 0;
+        gap: 0;
+        padding: 24px 20px 0;
+        align-items: center;
+      }
+
+      .left-top {
+        gap: 32px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .left-panel h1 {
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      /* Hide background image and fix colours on mobile */
+      .left-panel-bg {
+        display: none;
+      }
+
+      .left-panel h1 {
+        color: var(--grey-grey-900);
+        font-size: 22px;
+      }
+
+      .left-panel img[alt="Class Manager"] {
+        filter: brightness(0);
+      }
+
+      /* Hide testimonial on mobile to keep banner compact */
+      .testimonial {
+        display: none;
+      }
+
+      /* Right panel takes full width and scrolls naturally */
+      .right-panel {
+        display: block;
+        flex: none;
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+      }
+
+      .right-inner {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      /* Stack side-by-side field rows on small screens */
+      .field-row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
   </style>
 </head>
 <body>
